@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  /* Romantic Color Palette */
+  --color-romantic-50: #fdf2f8;
+  --color-romantic-100: #fce7f3;
+  --color-romantic-200: #fbcfe8;
+  --color-romantic-300: #f9a8d4;
+  --color-romantic-400: #f472b6;
+  --color-romantic-500: #ec4899;
+  --color-romantic-600: #db2777;
+  --color-romantic-700: #be185d;
+  --color-romantic-800: #9d174d;
+  --color-romantic-900: #831843;
+  --color-romantic-950: #500724;
+
+  --color-ivory: #fffff0;
+  --color-gold: #ffd700;
+  --color-rose-gold: #b76e79;
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-playfair);
+
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+
+  --animate-fade-in: fade-in 0.5s ease-out;
+  --animate-slide-up: slide-up 0.5s ease-out;
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slide-up {
+    from {
+      transform: translateY(10px);
+      opacity: 0;
+    }
+
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  --animate-heartbeat: heartbeat 1.5s ease-in-out infinite;
+
+  @keyframes heartbeat {
+
+    0%,
+    100% {
+      transform: scale(1);
+    }
+
+    50% {
+      transform: scale(1.1);
+    }
+  }
+}
+
+:root {
+  --background: #fdf2f8;
+  /* Very light pink/ivory base */
+  --foreground: #500724;
+  /* Dark romantic red/brown text */
+  --radius: 0.5rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #2D0A14;
+    /* Deep brownish red */
+    --foreground: #fce7f3;
+    /* Light pink text */
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
